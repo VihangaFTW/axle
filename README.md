@@ -1,5 +1,7 @@
 # Axle
 
+[![npm](https://img.shields.io/npm/v/@vm2/axle)](https://www.npmjs.com/package/@vm2/axle)
+
 My take on a terminal coding agent.
 
 ![Axle](assets/cli.png)
