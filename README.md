@@ -37,6 +37,13 @@ launch, pick a model and paste the key for its provider.
 
 Run `/` in the TUI for the full command list.
 
+## Web search
+
+Axle searches the web through [Tavily](https://tavily.com). It works without a key, but
+the free limit is low. For regular use, create a free
+[Tavily API key](https://app.tavily.com), run `/providers`, pick Tavily under Web Search
+and paste the key.
+
 ## Permissions
 
 Out of the box Axle has no permissions set. However, it will ask for permission
