@@ -20,22 +20,8 @@ npm install -g @vm2/axle
 
 Then run `axle` in any project directory.
 
-Here are some access codes:
-
-- 2V5J-Q86Q-KFVP
-- WBPW-XYTX-F2K2
-- 9D8N-YBTC-V8VW
-- 8VGV-V2YJ-VUX5
-- XK29-AZNQ-ZEAJ
-- D4XX-E43X-N6US
-- 57JY-6MNU-EHBK
-- 56UR-9QRQ-ZE5D
-- CVCD-EKDU-ZDE6
-- ZY73-Z8UC-QUKV
-
-Axle is currently in alpha. If the above codes do not work, email
-[contact@vihangamihiranga.com](mailto:contact@vihangamihiranga.com) for an
-invite code, then run `/login` on first start to redeem it.
+Axle needs no account or access code, because it uses your own API keys. On first
+launch, pick a model and paste the key for its provider.
 
 ## Highlights
 
@@ -44,6 +30,9 @@ invite code, then run `/login` on first start to redeem it.
 - Sessions you can resume, plus `/undo` and `/redo` over edits made by a turn.
 - Support for custom subagents and skills loaded from `.axle`, `.agents`, or `.claude`
   directories
+- Built-in skills for planning, design, testing and code review. Download them all as
+  [axle-skills.zip](https://github.com/VihangaFTW/axle/raw/main/axle-skills.zip).
+- Experimental MCP support for local and online servers.
 - QOL features such as image and file attachments, themes, subagent and diff panel.
 
 Run `/` in the TUI for the full command list.
@@ -102,6 +91,47 @@ tool each.
 last matching rule takes priority, so put general rules first. Each surface is
 checked separately, and the strictest result is used.
 
+## MCP
+
+MCP servers give Axle extra tools, such as access to your files or an issue tracker.
+Support is experimental. A server is either a program that Axle starts on your machine
+or a URL that it connects to.
+
+If you wish to add servers, write an `mcp.json` in any of the `.axle`, `.agents` or
+`.claude` directories. For servers in every project, use `~/.config/axle/mcp.json`.
+Project servers will have higher priority over global servers.
+
+```json
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "tools": ["read_*", "list_*"]
+    },
+
+    "tracker": {
+      "command": "tracker-mcp",
+      "env": { "TRACKER_TOKEN": "${TRACKER_TOKEN}" }
+    },
+
+    "wiki": {
+      "type": "http",
+      "url": "https://wiki.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${WIKI_TOKEN}" }
+    }
+  }
+}
+```
+
+Here, `files` and `tracker` are programs, and `wiki` is a URL. `tools` limits which
+tools Axle may use, and `${NAME}` reads a value from your environment. Leave out
+`headers` if the server asks you to log in through the browser.
+
+Run `/reload` after an edit, then `/mcp` to see each server, approve it or log in. A
+server from a project file starts only after you approve it. MCP tools ask before they
+run, unless you allow them in the `mcp` section of `permissions.json`.
+
 ## Note
 
-Alpha. Expect features and UI elements to move and break. Please report bugs or feature requests via `/issue`.
+Beta. Expect features and UI elements to move and break. Please report bugs or feature requests via `/issue`.
