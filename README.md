@@ -4,6 +4,9 @@
 
 My take on a terminal coding agent.
 
+> **Axle runs fully locally.** Your sessions, images and API keys stay on your computer,
+> and your prompts go straight to the model provider you choose.
+
 ![Axle](assets/cli.png)
 
 ## Demo
@@ -20,8 +23,9 @@ npm install -g @vm2/axle
 
 Then run `axle` in any project directory.
 
-Axle needs no account or access code, because it uses your own API keys. On first
-launch, pick a model and paste the key for its provider.
+Axle needs no account, because it uses your own API keys. On first launch, a short setup
+helps you choose your preferences, pick a model and add your keys. Change them later with
+`/preferences`, `/models` and `/connect`.
 
 ## Highlights
 
@@ -37,17 +41,11 @@ launch, pick a model and paste the key for its provider.
 
 Run `/` in the TUI for the full command list.
 
-## Web search
-
-Axle searches the web through [Tavily](https://tavily.com). It works without a key, but
-the free limit is low. For regular use, create a free
-[Tavily API key](https://app.tavily.com), run `/providers`, pick Tavily under Web Search
-and paste the key.
-
 ## Permissions
 
-Out of the box Axle has no permissions set. However, it will ask for permission
-if it goes outside the current project directory.
+Out of the box Axle works freely inside the current project directory. It asks for
+permission before it goes outside that directory, calls an MCP tool or fetches from a
+private network address.
 
 If you wish to set up permissions, write a `permissions.json` in any of the `.axle`, `.agents` or
 `.claude` directories. Project permissions will have higher priority over global permissions.
