@@ -78,14 +78,26 @@ If you wish to set up permissions, write a `permissions.json` in any of the `.ax
     "grep": { "*": "allow" },
     "shell": { "*": "allow", "*--force*": "ask" },
     "skill": { "*": "allow", "deploy": "ask" },
-    "agent": { "*": "allow", "reviewer": "deny" }
+    "agent": { "*": "allow", "reviewer": "deny" },
+
+    "mcp": {
+      "*": "ask",
+      "files/*": "allow",
+      "tracker/search_*": "allow",
+      "tracker/create_*": "ask",
+      "tracker/delete_*": "deny"
+    }
   }
 }
 ```
 
 Here, `path` applies to every file a tool touches, `bash` to each command in a chain,
-`external_directory` to anything outside the project root, and the rest to one
-tool each.
+`external_directory` to anything outside the project root, `mcp` to tools from
+[MCP servers](#mcp), and the rest to one tool each.
+
+`mcp` rules match `server/tool`, so `files/*` covers every tool of the `files` server.
+`allow` runs a tool without asking, `ask` checks with you first and `deny` blocks it.
+MCP tools ask by default, even if the top-level `*` is `allow`.
 
 `*` matches anything, and `~` means your home directory. For each surface, the
 last matching rule takes priority, so put general rules first. Each surface is
@@ -130,7 +142,7 @@ tools Axle may use, and `${NAME}` reads a value from your environment. Leave out
 
 Run `/reload` after an edit, then `/mcp` to see each server, approve it or log in. A
 server from a project file starts only after you approve it. MCP tools ask before they
-run, unless you allow them in the `mcp` section of `permissions.json`.
+run, unless you allow them in your [permissions](#permissions).
 
 ## Note
 
