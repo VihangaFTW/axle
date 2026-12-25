@@ -24,14 +24,14 @@ npm install -g @vm2/axle
 Then run `axle` in any project directory.
 
 Axle needs no account, because it uses your own API keys. On first launch, a short setup
-helps you choose your preferences, pick a model and add your keys. Change them later with
-`/preferences`, `/models` and `/connect`.
+helps you pick a model, add your keys and choose your preferences. Change them later with
+`/models`, `/connect` and `/preferences`.
 
 ## Highlights
 
 - A curated list of models I vouch for with their OpenRouter equivalents.
 - Includes the basic tools for editing files, a shell tool and a tool for web search+fetch.
-- Sessions you can resume, plus `/undo` and `/redo` over edits made by a turn.
+- Sessions you can resume or archive, plus `/undo` and `/redo` over edits made by a turn.
 - Support for custom subagents and skills loaded from `.axle`, `.agents`, or `.claude`
   directories
 - Built-in skills for planning, design, testing and code review. Download them all as
@@ -136,18 +136,38 @@ Project servers will have higher priority over global servers.
       "type": "http",
       "url": "https://wiki.example.com/mcp",
       "headers": { "Authorization": "Bearer ${WIKI_TOKEN}" }
+    },
+
+    "drive": {
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "${GOOGLE_MCP_CLIENT_ID}",
+        "clientSecret": "${GOOGLE_MCP_CLIENT_SECRET}",
+        "scopes": [
+          "https://www.googleapis.com/auth/drive.readonly",
+          "https://www.googleapis.com/auth/drive.file"
+        ]
+      }
     }
   }
 }
 ```
 
-Here, `files` and `tracker` are programs, and `wiki` is a URL. `tools` limits which
-tools Axle may use, and `${NAME}` reads a value from your environment. Leave out
+Here, `files` and `tracker` are programs, and `wiki` and `drive` are URLs. `tools` limits
+which tools Axle may use, and `${NAME}` reads a value from your environment. Leave out
 `headers` if the server asks you to log in through the browser.
+
+`drive` is Google Drive, which only accepts a login app of your own. Follow Google's
+[setup guide](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server),
+create a client of the type **Desktop app**, and put its ID and secret in the two
+environment variables. Then log in from `/mcp`.
 
 Run `/reload` after an edit, then `/mcp` to see each server, approve it or log in. A
 server from a project file starts only after you approve it. MCP tools ask before they
-run, unless you allow them in your [permissions](#permissions).
+run, unless you allow them in your [permissions](#permissions). The one exception is the
+count of important emails on the home page, which Axle reads by itself if you connect
+Gmail.
 
 ## Note
 
