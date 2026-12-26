@@ -5,7 +5,8 @@
 My take on a terminal coding agent.
 
 > **Axle runs fully locally.** Your sessions, images and API keys stay on your computer,
-> and your prompts go straight to the model provider you choose.
+> and your prompts go straight to the model provider you choose. With a local model, your
+> prompts go to your own model server instead.
 
 ![Axle](assets/cli.png)
 
@@ -23,13 +24,16 @@ npm install -g @vm2/axle
 
 Then run `axle` in any project directory.
 
-Axle needs no account, because it uses your own API keys. On first launch, a short setup
-helps you pick a model, add your keys and choose your preferences. Change them later with
-`/models`, `/connect` and `/preferences`.
+Axle needs no account, because it uses your own API keys or a model on your own machine. On
+first launch, a short setup helps you pick a cloud model, add your keys and choose your
+preferences. Change them later with `/models`, `/connect` and `/preferences`.
 
 ## Highlights
 
 - A curated list of models I vouch for with their OpenRouter equivalents.
+- Local models from [LM Studio](https://lmstudio.ai) or
+  [llama.cpp](https://github.com/ggml-org/llama.cpp), with no provider key. Load a model with a
+  context window of at least 64K tokens, then connect your server in `/connect`.
 - Includes the basic tools for editing files, a shell tool and a tool for web search+fetch.
 - Sessions you can resume or archive, plus `/undo` and `/redo` over edits made by a turn.
 - Support for custom subagents and skills loaded from `.axle`, `.agents`, or `.claude`
@@ -165,9 +169,9 @@ environment variables. Then log in from `/mcp`.
 
 Run `/reload` after an edit, then `/mcp` to see each server, approve it or log in. A
 server from a project file starts only after you approve it. MCP tools ask before they
-run, unless you allow them in your [permissions](#permissions). The one exception is the
-count of important emails on the home page, which Axle reads by itself if you connect
-Gmail.
+run, unless you allow them in your [permissions](#permissions). The one exception is **Read
+from MCP servers** in `/preferences`, which is off by default. While it is on, Axle reads data
+by itself to show it in the app, such as your count of important emails from Gmail.
 
 ## Note
 
