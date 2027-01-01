@@ -36,7 +36,7 @@ would like to see new features, please
 
 ## Getting Started
 
-Axle runs on Linux, macOS and Windows.
+Axle runs on Linux, macOS and Windows, and needs Node.js 18 or newer.
 
 ### Install
 
@@ -68,7 +68,10 @@ On first launch, a short setup helps you pick a cloud model, add your keys and c
 
 ### Workflows
 
-- **Plan workflow:** Spec-driven development inspired by Matt Pocock's "grill-me" workflow. In this, Axle interviews you, documents design decisions and writes a specification document before implementation.
+- **Plan workflow:** Spec-driven development inspired by Matt Pocock's "grill-me" workflow. Switch with
+  `shift+tab` or `/workflow`. Axle interviews you and documents design decisions. For simple work you then
+  approve a short outline. For complicated work you approve a specification, which Axle splits into tickets
+  and implements in order.
 - **Files, shell and web:** Axle edits files, runs commands, searches the web and fetches pages.
   Web search works without a key, up to a low limit.
 - **PDFs and images:** attach them with `@`, paste them or drop them onto the terminal. Axle can
@@ -79,6 +82,8 @@ On first launch, a short setup helps you pick a cloud model, add your keys and c
 
 - **Send a message mid-turn:** queue a message with `enter`, and Axle reads it as soon as the
   tools it is running finish. Press `ctrl+enter` to send it at once.
+- **Side questions:** `/btw <question>` asks about the session without interrupting the agent, which never
+  sees the question or the answer.
 - **Prompt stash:** set a prompt aside for later.
 - **Your own commands:** start a prompt with `!` to run it in your shell. Axle sees the output with your next prompt.
 - **Auto mode:** Claude Haiku checks shell commands before they run, and you are asked about the
@@ -97,17 +102,20 @@ On first launch, a short setup helps you pick a cloud model, add your keys and c
 - **Resume:** run `axle --continue` to reopen your last session, or pick one in `/sessions`.
 - **Parallel sessions:** several sessions can work at once. The left panel marks the ones that
   are done or wait for you.
+- **Worktrees:** `axle --worktree <branch>` works on a branch in a folder of its own, so two sessions do not
+  touch each other's files. You can also ask a running session to move into a worktree.
 - **Long conversations:** Axle summarizes older messages before the context fills up. Run
-  `/compact` to do it earlier.
+  `/compact` to do it earlier, and write `/compact <what to keep>` to tell the summary what matters. With a
+  cloud model, `/compact` works from 150K tokens of context.
 - **Prompt history and suggestions:** you can reuse an earlier prompt, or `tab` to accept a suggested next one.
 
 ### Extending Axle
 
 - **Project instructions:** Axle follows the `AGENTS.md` files in your project.
 - **Subagents:** hand work to the built-in `@explore`, `@adversary` and `@general`, or write your
-  own. Up to five run at the same time in a session. See [Custom subagents](#custom-subagents).
-- **Skills:** type `$` to use a built-in skill for planning, design, testing or code review, or
-  add your own. The built-in ones are in the [skills](skills) folder. See
+  own. Up to five run at the same time in a session, and Axle can continue one that has ended. See
+  [Custom subagents](#custom-subagents).
+- **Skills:** type `$` to use a built-in skill, or add your own. See [Built-in skills](#built-in-skills) and
   [Custom skills](#custom-skills).
 - **Works with your existing files:** skills, subagents, permissions and MCP servers load from
   `.axle`, `.agents` and `.claude` directories.
@@ -130,8 +138,9 @@ Other usecase can be in CI/CD where you can have Axle perform a code review befo
 ## Permissions
 
 Out of the box Axle works freely inside the current project directory. It asks for
-permission before it goes outside that directory, calls an MCP tool or fetches from a
-private network address.
+permission before a file tool goes outside that directory, before a command that runs another
+command (such as `sudo` or `sh -c`), and before it calls an MCP tool or fetches from a private
+network address. Other shell commands run without asking, also outside the project.
 
 If you wish to set up permissions, write a `permissions.json` in any of the `.axle`, `.agents` or
 `.claude` directories. Project permissions will have higher priority over global permissions.
@@ -246,7 +255,37 @@ looks, what it can do and what it costs:
 - `maxTurns` is the number of replies after which it must finish and report.
 
 Run `/reload` after you add or edit a file, then type `@docs-checker` to use it. `/subagents` lists
-every subagent that Axle has loaded. To let Axle write the file for you, use `$create-subagent`.
+every subagent that Axle has loaded.
+
+## Built-in skills
+
+You start these with `$`:
+
+| Skill | Does |
+| --- | --- |
+| `grill-with-docs` | Interviews you about a plan, and writes decisions and terms to your docs |
+| `to-spec` | Turns the conversation into a spec |
+| `to-tickets` | Splits a plan or spec into tickets |
+| `implement` | Builds a spec, tickets or an approved outline, commits to the current branch and reviews the result |
+| `triage` | Sorts issues and external pull requests, and writes briefs for agents |
+| `improve-codebase-architecture` | Finds modules worth redesigning and reports them as an HTML page |
+| `retro` | Looks back on a coding session |
+| `setup-matt-pocock-skills` | Sets up the issue tracker, triage labels and docs layout for the skills above. Run it once per repo |
+
+Axle can also load these by itself:
+
+| Skill | Does |
+| --- | --- |
+| `grilling` | Interviews you about a plan |
+| `code-review` | Reviews the changes since a commit, branch or tag |
+| `tdd` | Builds features and fixes bugs test-first |
+| `codebase-design` | Helps to design module interfaces |
+| `domain-modeling` | Maintains `GLOSSARY.md` and decision records |
+| `research` | Researches a question in primary sources and saves the findings |
+| `pr` | Writes the text of a pull request |
+| `writing-for-agents` | Writes skills and `AGENTS.md` files |
+
+Many of these come from [Matt Pocock's skills](https://github.com/mattpocock/skills).
 
 ## Custom skills
 
