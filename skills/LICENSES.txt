@@ -1,13 +1,8 @@
-The skills in this folder come from two open source projects. Some files were
+The skills in this folder come from an open source project. Some files were
 changed for Axle, so they can differ from the originals.
 
-frontend-design
-  Source: https://github.com/anthropics/skills
-  License: Apache License 2.0, in frontend-design/LICENSE.txt
-
-All other skills
-  Source: https://github.com/mattpocock/skills
-  License: MIT, copied below
+Source: https://github.com/mattpocock/skills
+License: MIT, copied below
 
 MIT License
 

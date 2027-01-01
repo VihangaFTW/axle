@@ -259,6 +259,8 @@ every subagent that Axle has loaded.
 
 ## Built-in skills
 
+Their files are in the [skills](skills) folder.
+
 You start these with `$`:
 
 | Skill | Does |
